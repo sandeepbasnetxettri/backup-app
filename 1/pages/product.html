@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | VESTURE</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .product-details {
+            padding: 15rem 0;
+        }
+
+        .details-wrapper {
+            display: flex;
+            gap: 5rem;
+            align-items: flex-start;
+        }
+
+        .product-gallery {
+            flex: 1;
+        }
+
+        .main-img {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: var(--color-bg-alt);
+            margin-bottom: 2rem;
+        }
+
+        .main-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info-side {
+            flex: 1;
+        }
+
+        .product-info-side h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .price-row {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--color-accent);
+        }
+
+        .description-text {
+            font-size: 1.1rem;
+            color: var(--color-text-muted);
+            margin-bottom: 3rem;
+        }
+
+        .selection-label {
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.1rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .size-options {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .size-box {
+            width: 50px;
+            height: 50px;
+            border: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .size-box:hover,
+        .size-box.active {
+            border-color: var(--color-primary);
+            background: var(--color-primary);
+            color: white;
+        }
+    </style>
+    <script>
+        window.isAdmin = false;
+        window.isLoggedIn = false;
+        window.basePath = '../';
+    </script>
+</head>
+
+<body>
+    <header id="header" class="scrolled">
+        <div class="container">
+            <nav>
+                <div class="logo">VESTURE</div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="./shop.html">Shop</a></li>
+                    <li><a href="./about.html">About</a></li>
+                    <li><a href="./contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <a href="./cart.html" class="cart-link">
+                        <ion-icon name="cart-outline"></ion-icon>
+                        <span id="cart-count" class="cart-badge">0</span>
+                    </a>
+                    <a href="./login.html" class="nav-icon">
+                        <ion-icon name="person-outline"></ion-icon>
+                    </a>
+                    <div class="menu-toggle" id="menuToggle">
+                        <ion-icon name="menu-outline"></ion-icon>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="product-details">
+        <div class="container">
+            <div class="details-wrapper" id="product-content">
+                <p>Loading product details...</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <span class="footer-logo">VESTURE</span>
+                    <p class="footer-desc">Modern minimalist wear for the conscious individual. Crafted with quality and
+                        sustainability at its core.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="./shop.html">Shop All</a></li>
+                        <li><a href="./about.html">About Us</a></li>
+                        <li><a href="./contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="./dashboard.html">Account</a></li>
+                        <li><a href="#">Shipping</a></li>
+                        <li><a href="#">Returns</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><ion-icon name="logo-instagram"></ion-icon></a>
+                        <a href="#"><ion-icon name="logo-facebook"></ion-icon></a>
+                        <a href="#"><ion-icon name="logo-twitter"></ion-icon></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 VESTURE. Consciously Crafted.
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        async function fetchProductDetails() {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            if (!id) {
+                window.location.href = 'shop.html';
+                return;
+            }
+
+            try {
+                // Fetching all products and finding the one we need since individual API endpoint might not exist
+                const response = await fetch(`../api/products.php`);
+                const allProducts = await response.json();
+                const product = allProducts.find(p => p.id == id);
+
+                if (product) {
+                    renderProduct(product);
+                } else {
+                    document.getElementById("product-content").innerHTML = "<h2>Product Not Found</h2><a href='shop.html'>Return to Shop</a>";
+                }
+            } catch (err) {
+                console.error("Failed to load product:", err);
+                document.getElementById("product-content").innerHTML = "<h2>Error Loading Product</h2>";
+            }
+        }
+
+        function renderProduct(product) {
+            const content = document.getElementById("product-content");
+            if (content) {
+                content.innerHTML = `
+                    <div class="product-gallery">
+                        <div class="main-img">
+                            <img src="../${product.image.startsWith('assets/') ? '' : 'assets/'}${product.image}" alt="${product.name}">
+                        </div>
+                    </div>
+                    <div class="product-info-side">
+                        <span class="product-category">${product.category}</span>
+                        <h1>${product.name}</h1>
+                        <div class="price-row">Rs. ${parseFloat(product.price).toFixed(2)}</div>
+                        <p class="description-text">${product.description || 'Modern minimalist T-shirt crafted with quality materials.'}</p>
+                        
+                        <span class="selection-label">Select Size</span>
+                        <div class="size-options">
+                            <div class="size-box" onclick="selectSize(this)">S</div>
+                            <div class="size-box active" onclick="selectSize(this)">M</div>
+                            <div class="size-box" onclick="selectSize(this)">L</div>
+                            <div class="size-box" onclick="selectSize(this)">XL</div>
+                        </div>
+
+                        <button class="btn btn-primary" style="width: 100%" onclick="addToCart(${product.id})">Add To Cart</button>
+                        
+                        <div class="accordion" style="margin-top: 4rem; border-top: 1px solid var(--color-border);">
+                            <div class="accordion-item" style="border-bottom: 1px solid var(--color-border);">
+                                <div class="accordion-header" style="padding: 1.5rem 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center;" onclick="toggleAccordion(this)">
+                                    <h4 style="text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.1rem;">Shipping & Returns</h4>
+                                    <ion-icon name="add-outline"></ion-icon>
+                                </div>
+                                <div class="accordion-content" style="max-height: 0; overflow: hidden; transition: 0.3s ease;">
+                                    <p style="font-size: 0.9rem; color: var(--color-text-muted); padding-bottom: 1.5rem;">Free standard shipping on orders over Rs. 5000. Easy 30-day returns. Delivered in carbon-neutral packaging.</p>
+                                </div>
+                            </div>
+                            <div class="accordion-item" style="border-bottom: 1px solid var(--color-border);">
+                                <div class="accordion-header" style="padding: 1.5rem 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center;" onclick="toggleAccordion(this)">
+                                    <h4 style="text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.1rem;">Customer Reviews</h4>
+                                    <ion-icon name="add-outline"></ion-icon>
+                                </div>
+                                <div class="accordion-content" style="max-height: 0; overflow: hidden; transition: 0.3s ease;">
+                                    <p style="font-size: 0.9rem; color: var(--color-text-muted); padding-bottom: 1.5rem;">"Best quality T-shirt I've ever owned. The fit is perfect." - Sam R.<br><br>"Material feels amazing. Worth every penny." - Elena M.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        window.selectSize = function (el) {
+            document.querySelectorAll(".size-box").forEach(b => b.classList.remove("active"));
+            el.classList.add("active");
+        };
+
+        window.toggleAccordion = function (header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector("ion-icon");
+            const isOpen = content.style.maxHeight !== "0px" && content.style.maxHeight !== "";
+
+            document.querySelectorAll(".accordion-content").forEach(c => c.style.maxHeight = "0px");
+            document.querySelectorAll(".accordion-header ion-icon").forEach(i => i.setAttribute("name", "add-outline"));
+
+            if (!isOpen) {
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.setAttribute("name", "remove-outline");
+            }
+        };
+
+        document.addEventListener("DOMContentLoaded", fetchProductDetails);
+    </script>
+</body>
+
+</html>

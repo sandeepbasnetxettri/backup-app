@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | VESTURE</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .contact-page {
+            padding: 15rem 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 8rem;
+        }
+
+        .contact-info-list {
+            margin-top: 3rem;
+        }
+
+        .contact-info-item {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-info-item ion-icon {
+            font-size: 1.5rem;
+            color: var(--color-accent);
+        }
+
+        .contact-info-item h4 {
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.1rem;
+        }
+
+        .contact-form-group {
+            margin-bottom: 2rem;
+        }
+
+        .contact-form-group label {
+            display: block;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-form-group input,
+        .contact-form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--color-border);
+            font-family: inherit;
+            outline: none;
+            transition: var(--transition-fast);
+        }
+
+        .contact-form-group input:focus,
+        .contact-form-group textarea:focus {
+            border-color: var(--color-primary);
+        }
+    </style>
+    <script>
+        window.isAdmin = false;
+        window.isLoggedIn = false;
+        window.basePath = '../';
+    </script>
+</head>
+
+<body>
+    <header id="header" class="scrolled">
+        <div class="container">
+            <nav>
+                <div class="logo">VESTURE</div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="./shop.html">Shop</a></li>
+                    <li><a href="./about.html">About</a></li>
+                    <li><a href="./contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <a href="./cart.html" class="cart-link">
+                        <ion-icon name="cart-outline"></ion-icon>
+                        <span id="cart-count" class="cart-badge">0</span>
+                    </a>
+                    <a href="./login.html" class="nav-icon">
+                        <ion-icon name="person-outline"></ion-icon>
+                    </a>
+                    <div class="menu-toggle" id="menuToggle">
+                        <ion-icon name="menu-outline"></ion-icon>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contact-page">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-sidebar">
+                    <h1 style="font-size: 3.5rem; margin-bottom: 2rem;">Get in Touch</h1>
+                    <p style="color: var(--color-text-muted);">Have questions about our collection or your order? Our
+                        team is here to help you.</p>
+
+                    <div class="contact-info-list">
+                        <div class="contact-info-item">
+                            <ion-icon name="location-outline"></ion-icon>
+                            <div>
+                                <h4>Our Studio</h4>
+                                <p>123 Minimalist Way, Fashion District<br>New York, NY 10001</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <ion-icon name="mail-outline"></ion-icon>
+                            <div>
+                                <h4>Email Us</h4>
+                                <p>hello@vesture.com<br>support@vesture.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <ion-icon name="call-outline"></ion-icon>
+                            <div>
+                                <h4>Call Us</h4>
+                                <p>+1 (555) 000-1234</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper">
+                    <form onsubmit="event.preventDefault(); alert('Message sent successfully!'); this.reset();">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                            <div class="contact-form-group">
+                                <label>Name</label>
+                                <input type="text" placeholder="John Doe" required>
+                            </div>
+                            <div class="contact-form-group">
+                                <label>Email</label>
+                                <input type="email" placeholder="john@example.com" required>
+                            </div>
+                        </div>
+                        <div class="contact-form-group">
+                            <label>Subject</label>
+                            <input type="text" placeholder="Inquiry about..." required>
+                        </div>
+                        <div class="contact-form-group">
+                            <label>Message</label>
+                            <textarea rows="6" placeholder="Your message here..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <span class="footer-logo">VESTURE</span>
+                    <p class="footer-desc">Modern minimalist wear for the conscious individual. Crafted with quality and
+                        sustainability at its core.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="./shop.html">Shop All</a></li>
+                        <li><a href="./about.html">About Us</a></li>
+                        <li><a href="./contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="./dashboard.html">Account</a></li>
+                        <li><a href="#">Shipping</a></li>
+                        <li><a href="#">Returns</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><ion-icon name="logo-instagram"></ion-icon></a>
+                        <a href="#"><ion-icon name="logo-facebook"></ion-icon></a>
+                        <a href="#"><ion-icon name="logo-twitter"></ion-icon></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 VESTURE. Consciously Crafted.
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

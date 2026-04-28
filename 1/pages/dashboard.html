@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal | VESTURE</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .portal-page {
+            padding: 10rem 0;
+            min-height: 80vh;
+        }
+
+        .portal-header {
+            margin-bottom: 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .portal-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .portal-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 4rem;
+        }
+
+        .portal-sidebar ul {
+            list-style: none;
+        }
+
+        .portal-sidebar li {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .portal-sidebar a {
+            color: var(--color-text-muted);
+            text-decoration: none;
+            transition: var(--transition-fast);
+            display: block;
+            cursor: pointer;
+        }
+
+        .portal-sidebar a:hover,
+        .portal-sidebar a.active {
+            color: var(--color-primary);
+            padding-left: 0.5rem;
+        }
+
+        .portal-content-card {
+            background: white;
+            border: 1px solid var(--color-border);
+            padding: 3rem;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+        }
+
+        .admin-table th {
+            text-align: left;
+            padding: 1.5rem;
+            border-bottom: 2px solid var(--color-border);
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.1rem;
+        }
+
+        .admin-table td {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--color-border);
+            font-size: 0.9rem;
+        }
+
+        .table-img {
+            width: 50px;
+            height: 60px;
+            object-fit: cover;
+            background: var(--color-bg-alt);
+        }
+
+        .action-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .action-links a {
+            font-size: 0.8rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.05rem;
+        }
+
+        .link-edit {
+            color: var(--color-primary);
+        }
+
+        .link-delete {
+            color: #ef4444;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            padding: 2rem;
+            border: 1px solid var(--color-border);
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            border-radius: 20px;
+            background: var(--color-bg-alt);
+        }
+
+        .status-delivered {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-processing {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-shipped {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status-pending {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+    <script>
+        window.basePath = '../';
+    </script>
+</head>
+
+<body>
+    <header id="header" class="scrolled">
+        <div class="container">
+            <nav>
+                <div class="logo">VESTURE</div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="./shop.html">Shop</a></li>
+                    <li><a href="./about.html">About</a></li>
+                    <li><a href="./contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <a href="cart.html" class="nav-icon"><ion-icon name="cart-outline"></ion-icon><span
+                            id="cart-count">0</span></a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="portal-page">
+        <div class="container">
+            <div id="notification-area"></div>
+
+            <div class="portal-header">
+                <div>
+                    <h1 id="portal-title">Portal</h1>
+                    <p id="portal-welcome">Welcome back.</p>
+                </div>
+                <div id="portal-header-actions"></div>
+            </div>
+
+            <div class="portal-grid">
+                <aside class="portal-sidebar">
+                    <ul id="sidebar-links">
+                        <li><a data-section="overview" class="active">Overview</a></li>
+                        <!-- Dynamic links added here -->
+                    </ul>
+                </aside>
+
+                <section id="portal-content" class="portal-content">
+                    <div id="content-loader">Loading...</div>
+                    <div id="content-area" class="hidden"></div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                &copy; 2026 VESTURE. Consciously Crafted.
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        let userData = null;
+        let currentSection = 'overview';
+
+        async function initPortal() {
+            try {
+                const response = await fetch('../api/auth_status.php');
+                const data = await response.json();
+
+                if (!data.loggedIn) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                userData = data;
+                document.getElementById('portal-title').innerText = data.isAdmin ? 'Admin Portal' : 'User Portal';
+                document.getElementById('portal-welcome').innerText = `Welcome back, ${data.user.name}.`;
+
+                setupSidebar();
+                loadSection('overview');
+            } catch (err) {
+                console.error("Portal init error:", err);
+                window.location.href = 'login.html';
+            }
+        }
+
+        function setupSidebar() {
+            const sidebar = document.getElementById('sidebar-links');
+            if (userData.isAdmin) {
+                sidebar.innerHTML += `
+                    <li><a data-section="products">Product Management</a></li>
+                    <li><a data-section="orders">Order History</a></li>
+                `;
+            } else {
+                sidebar.innerHTML += `
+                    <li><a data-section="orders">My Orders</a></li>
+                    <li><a data-section="account">Account Settings</a></li>
+                `;
+            }
+
+            sidebar.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    sidebar.querySelectorAll('a').forEach(l => l.classList.remove('active'));
+                    e.target.classList.add('active');
+                    loadSection(e.target.dataset.section);
+                });
+            });
+        }
+
+        async function loadSection(section) {
+            currentSection = section;
+            const contentArea = document.getElementById('content-area');
+            const loader = document.getElementById('content-loader');
+            const headerActions = document.getElementById('portal-header-actions');
+
+            loader.classList.remove('hidden');
+            contentArea.classList.add('hidden');
+            headerActions.innerHTML = '';
+
+            try {
+                let html = '';
+                if (section === 'overview') {
+                    if (userData.isAdmin) {
+                        const statsResp = await fetch('../api/dashboard_stats.php');
+                        const statsData = await statsResp.json();
+                        const stats = statsData.stats;
+                        html = `
+                            <div class="stats-row">
+                                <div class="stat-card"><h3>Total Products</h3><p>${stats.total_products}</p></div>
+                                <div class="stat-card"><h3>Total Orders</h3><p>${stats.total_orders}</p></div>
+                                <div class="stat-card"><h3>New Users</h3><p>${stats.new_users}</p></div>
+                            </div>
+                            <div class="portal-content-card">
+                                <h2>Admin Overview</h2>
+                                <p>Welcome to the administrative control panel. Use the sidebar to manage products and view orders.</p>
+                            </div>
+                        `;
+                    } else {
+                        html = `<div class="portal-content-card"><h2>Welcome</h2><p>Use the sidebar to view your orders or update your account.</p></div>`;
+                    }
+                } else if (section === 'products' && userData.isAdmin) {
+                    headerActions.innerHTML = `<a href="add_product.html" class="btn btn-primary">Add New Product</a>`;
+                    const prodResp = await fetch('../api/products.php');
+                    const products = await prodResp.json();
+                    html = `
+                        <div class="portal-content-card">
+                            <h2>Product Inventory</h2>
+                            <table class="admin-table">
+                                <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Actions</th></tr></thead>
+                                <tbody>
+                                    ${products.map(p => `
+                                        <tr>
+                                            <td><img src="../${p.image}" class="table-img"></td>
+                                            <td>${p.name}</td>
+                                            <td>${p.category}</td>
+                                            <td>Rs. ${parseFloat(p.price).toFixed(2)}</td>
+                                            <td class="action-links">
+                                                <a href="edit_product.html?id=${p.id}" class="link-edit">Edit</a>
+                                                <a onclick="deleteProduct(${p.id})" class="link-delete" style="cursor:pointer">Delete</a>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                } else if (section === 'orders') {
+                    const orderResp = await fetch('../api/orders.php');
+                    const orders = await orderResp.json();
+                    html = `
+                        <div class="portal-content-card">
+                            <h2>Order History</h2>
+                            <table class="admin-table">
+                                <thead><tr><th>Order ID</th><th>${userData.isAdmin ? 'Customer' : 'Date'}</th><th>Amount</th><th>Status</th></tr></thead>
+                                <tbody>
+                                    ${orders.map(o => `
+                                        <tr>
+                                            <td>${o.order_number}</td>
+                                            <td>${userData.isAdmin ? o.customer : new Date(o.created_at).toLocaleDateString()}</td>
+                                            <td>Rs. ${parseFloat(o.total_amount).toFixed(2)}</td>
+                                            <td><span class="status-badge status-${o.status.toLowerCase()}">${o.status}</span></td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                } else if (section === 'account') {
+                    html = `
+                        <div class="portal-content-card">
+                            <h2>Account Settings</h2>
+                            <form id="updateProfileForm" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top:2rem;">
+                                <div>
+                                    <label>Full Name</label>
+                                    <input type="text" name="name" value="${userData.user.name}" required style="width: 100%; padding: 0.8rem; border: 1px solid var(--color-border);">
+                                </div>
+                                <div>
+                                    <label>Email Address</label>
+                                    <input type="email" name="email" value="${userData.user.email}" required style="width: 100%; padding: 0.8rem; border: 1px solid var(--color-border);">
+                                </div>
+                                <div style="grid-column: span 2;">
+                                    <button type="submit" class="btn btn-primary">Update Profile</button>
+                                </div>
+                            </form>
+                        </div>
+                    `;
+                }
+
+                contentArea.innerHTML = html;
+
+                // Re-bind events for account form
+                if (section === 'account') {
+                    document.getElementById('updateProfileForm').addEventListener('submit', handleProfileUpdate);
+                }
+
+            } catch (err) {
+                console.error("Load section error:", err);
+                contentArea.innerHTML = `<p>Error loading content. Please try again.</p>`;
+            } finally {
+                loader.classList.add('hidden');
+                contentArea.classList.remove('hidden');
+            }
+        }
+
+        async function handleProfileUpdate(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            formData.append('action', 'update_profile');
+            // Logic for profile update via API
+            alert('Profile update functionality will be handled via an API call.');
+        }
+
+        async function deleteProduct(id) {
+            if (!confirm('Are you sure you want to delete this product?')) return;
+            try {
+                const response = await fetch(`../api/delete_product.php?id=${id}`);
+                const data = await response.json();
+                if (data.success) {
+                    alert('Product deleted successfully');
+                    loadSection('products');
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            } catch (err) {
+                alert('Error deleting product');
+            }
+        }
+
+        initPortal();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | VESTURE</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+    <script>
+        window.isAdmin = false;
+        window.isLoggedIn = false;
+        window.basePath = '../';
+    </script>
+</head>
+
+<body>
+    <header id="header" class="scrolled">
+        <div class="container">
+            <nav>
+                <div class="logo">VESTURE</div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="./shop.html">Shop</a></li>
+                    <li><a href="./about.html">About</a></li>
+                    <li><a href="./contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <div class="menu-toggle" id="menuToggle">
+                        <ion-icon name="menu-outline"></ion-icon>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="auth-page">
+        <div class="container">
+            <div class="auth-container fade-in-up">
+                <div class="auth-header">
+                    <h1>Create Account</h1>
+                    <p>Join the VESTURE community</p>
+                </div>
+
+                <div id="error-container" class="error-msg" style="display: none; margin-bottom: 2rem; color: #ff4d4d;">
+                </div>
+                <div id="success-container" class="success-msg"
+                    style="display: none; margin-bottom: 2rem; color: #2e7d32; background: #e8f5e9; padding: 1rem; border: 1px solid #c8e6c9;">
+                </div>
+
+                <form id="registerForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="name@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required placeholder="••••••••">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm_password">Confirm Password</label>
+                        <input type="password" id="confirm_password" name="confirm_password" required
+                            placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn btn-primary"
+                        style="width: 100%; margin-top: 1rem;">Register</button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="login.html">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <span class="footer-logo">VESTURE</span>
+                    <p class="footer-desc">Modern minimalist wear for the conscious individual. Crafted with quality and
+                        sustainability at its core.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="./shop.html">Shop All</a></li>
+                        <li><a href="./about.html">About Us</a></li>
+                        <li><a href="./contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="./dashboard.html">Account</a></li>
+                        <li><a href="#">Shipping</a></li>
+                        <li><a href="#">Returns</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><ion-icon name="logo-instagram"></ion-icon></a>
+                        <a href="#"><ion-icon name="logo-facebook"></ion-icon></a>
+                        <a href="#"><ion-icon name="logo-twitter"></ion-icon></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 VESTURE. Consciously Crafted.
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const errorContainer = document.getElementById('error-container');
+            const successContainer = document.getElementById('success-container');
+
+            // Client side validation
+            if (formData.get('password') !== formData.get('confirm_password')) {
+                errorContainer.innerText = 'Passwords do not match.';
+                errorContainer.style.display = 'block';
+                return;
+            }
+
+            try {
+                const response = await fetch('register.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const text = await response.text();
+                if (text.includes('Account created successfully')) {
+                    successContainer.innerHTML = 'Account created successfully! You can now <a href="login.html">login</a>.';
+                    successContainer.style.display = 'block';
+                    errorContainer.style.display = 'none';
+                    e.target.reset();
+                } else if (text.includes('Email already registered')) {
+                    errorContainer.innerText = 'Email already registered.';
+                    errorContainer.style.display = 'block';
+                    successContainer.style.display = 'none';
+                }
+            } catch (err) {
+                console.error("Register error:", err);
+                errorContainer.innerText = 'Something went wrong. Please try again.';
+                errorContainer.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+
+</html>

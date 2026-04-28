@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product | VESTURE</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/style.css">
+    <script>
+        window.basePath = '../';
+    </script>
+</head>
+
+<body>
+    <header id="header" class="scrolled">
+        <div class="container">
+            <nav>
+                <div class="logo">VESTURE</div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="./shop.html">Shop</a></li>
+                    <li><a href="./about.html">About</a></li>
+                    <li><a href="./contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="auth-page">
+        <div class="container">
+            <div class="auth-container fade-in-up" style="max-width: 600px;">
+                <div class="auth-header">
+                    <h1>Add New Product</h1>
+                    <p>Create a fresh listing for the store.</p>
+                </div>
+
+                <div id="message-area"></div>
+
+                <form id="addProductForm" class="auth-form" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="p-name">Product Name</label>
+                        <input type="text" id="p-name" name="p-name" placeholder="E.g. Linen Blend Shirt" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="p-price">Price (Rs.)</label>
+                        <input type="number" id="p-price" name="p-price" placeholder="45.00" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="p-category">Category</label>
+                        <select id="p-category" name="p-category"
+                            style="width: 100%; padding: 1rem; border: 1px solid var(--color-border); font-family: var(--font-body);">
+                            <option value="Men">Men</option>
+                            <option value="Women">Women</option>
+                            <option value="Oversized">Oversized</option>
+                            <option value="Printed">Printed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="p-desc">Description</label>
+                        <textarea id="p-desc" name="p-desc" placeholder="Product details..."
+                            style="width: 100%; padding: 1rem; border: 1px solid var(--color-border); font-family: var(--font-body); min-height: 100px;"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="p-image">Product Image</label>
+                        <input type="file" id="p-image" name="p-image" accept="image/*" style="padding: 1rem 0;"
+                            required>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                        <button type="submit" class="btn btn-primary" style="flex: 1;">Create Product</button>
+                        <a href="dashboard.html" class="btn" style="flex: 1; text-align: center;">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        document.getElementById('addProductForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const msgArea = document.getElementById('message-area');
+
+            try {
+                // Submit to existing PHP endpoint
+                const response = await fetch('../api/add_product.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    window.location.href = 'dashboard.html?msg=Product+added';
+                } else {
+                    msgArea.innerHTML = `<div class="error-msg" style="color:#ef4444; margin-bottom:1rem;">${data.error || 'Error adding product.'}</div>`;
+                }
+            } catch (err) {
+                console.error("Add product error:", err);
+                msgArea.innerHTML = `<div class="error-msg" style="color:#ef4444; margin-bottom:1rem;">Something went wrong.</div>`;
+            }
+        });
+    </script>
+</body>
+
+</html>

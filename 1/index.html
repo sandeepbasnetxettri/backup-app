@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium T-Shirts | VESTURE</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="./css/style.css">
+    <script>
+        window.isAdmin = false; // Default for static
+        window.isLoggedIn = false; // Default for static
+        window.basePath = './';
+    </script>
+</head>
+
+<body>
+    <header id="header">
+        <div class="container">
+            <nav>
+                <div class="logo">VESTURE</div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="./index.html">Home</a></li>
+                    <li><a href="./pages/shop.html">Shop</a></li>
+                    <li><a href="./pages/about.html">About</a></li>
+                    <li><a href="./pages/contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <a href="./pages/cart.html" class="cart-link">
+                        <ion-icon name="cart-outline"></ion-icon>
+                        <span id="cart-count" class="cart-badge">0</span>
+                    </a>
+                    <a href="./pages/login.html" class="nav-icon" id="user-icon">
+                        <ion-icon name="person-outline"></ion-icon>
+                    </a>
+                    <div class="menu-toggle" id="menuToggle">
+                        <ion-icon name="menu-outline"></ion-icon>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content fade-in-up">
+                    <span class="subtitle">Conscious Selection</span>
+                    <h1>Modern minimalist wear <br> for the conscious individual.</h1>
+                    <p>Crafted with quality and sustainability at its core. Experience the essence of ethical luxury.</p>
+                    <div class="hero-btns">
+                        <a href="pages/shop.html" class="btn btn-primary">Shop Collection</a>
+                        <a href="pages/about.html" class="btn">Our Philosophy</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Section -->
+        <section class="featured" id="featured" style="padding: var(--spacing-xl) 0;">
+            <div class="container">
+                <div class="section-header">
+                    <h2>New Arrivals</h2>
+                    <a href="pages/shop.html" class="view-all">View All Products</a>
+                </div>
+                <div class="product-grid-horizontal" id="featured-products">
+                    <!-- Products will be injected here by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Promotional Banner -->
+        <section class="promo-banner" style="background: var(--color-bg-alt); padding: var(--spacing-xl) 0; margin-top: var(--spacing-xl);">
+            <div class="container flex-container">
+                <div class="flex-1">
+                    <h2 style="font-size: 3rem; margin-bottom: 2rem;">Sustainability in <br> Every Thread</h2>
+                    <p style="color: var(--color-text-muted); margin-bottom: 3rem;">We believe in fashion that lasts.
+                        Our T-shirts are made from 100% GOTS certified organic cotton, ensuring minimal environmental
+                        impact while providing maximum comfort.</p>
+                    <a href="pages/about.html" class="btn">Read Our Story</a>
+                </div>
+                <div class="promo-image-container">
+                    <img src="assets/p3.png" alt="Sustainability">
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="newsletter" style="padding: var(--spacing-xl) 0; text-align: center; border-top: 1px solid var(--color-border);">
+            <div class="container newsletter-content" style="margin: 0 auto;">
+                <h3 style="font-size: 2.5rem; margin-bottom: 1rem;">Join the Club</h3>
+                <p style="color: var(--color-text-muted); margin-bottom: 3rem;">Sign up for exclusive access to new
+                    drops and sustainable fashion tips.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit" class="btn btn-primary" style="padding: 0.8rem 2rem;">Subscribe</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <span class="footer-logo">VESTURE</span>
+                    <p class="footer-desc">Modern minimalist wear for the conscious individual. Crafted with quality and sustainability at its core.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="./pages/shop.html">Shop All</a></li>
+                        <li><a href="./pages/about.html">About Us</a></li>
+                        <li><a href="./pages/contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="./pages/dashboard.html">Account</a></li>
+                        <li><a href="#">Shipping</a></li>
+                        <li><a href="#">Returns</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><ion-icon name="logo-instagram"></ion-icon></a>
+                        <a href="#"><ion-icon name="logo-facebook"></ion-icon></a>
+                        <a href="#"><ion-icon name="logo-twitter"></ion-icon></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 VESTURE. Consciously Crafted.
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/main.js"></script>
+</body>
+
+</html>
